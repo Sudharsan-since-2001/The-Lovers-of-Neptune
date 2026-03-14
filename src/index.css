@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-dark: #030610;
+  --bg-gradient: linear-gradient(135deg, #030610 0%, #08122c 50%, #030610 100%);
+  --text-main: #f0f4f8;
+  --text-muted: #94a3b8;
+  --accent-cyan: #00e1ff;
+  --accent-glow: rgba(0, 225, 255, 0.4);
+  --storm-blue: #1d4ed8;
+  
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+
+/* Layout Utilities */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.hero {
+  height: 100vh;
+  min-height: 600px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8vh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+}
+
+/* Background Blur Effect for PC */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('/cover-portrait.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.4);
+  z-index: 1;
+  transform: scale(1.1); /* Prevent blurred edges */
+}
+
+/* Sharp Book Cover in Foreground */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 80%;
+  background-image: url('/cover-portrait.jpg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 2;
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.8));
+}
+
+.hero .container {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 12vh;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 3.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #030610;
+  background: linear-gradient(135deg, #00e1ff 0%, #0088cc 100%);
+  border-radius: 50px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 225, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 1s ease-out 0.6s both, pulseGlow 3s infinite 2s;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 40px rgba(0, 225, 255, 0.8);
+  background: linear-gradient(135deg, #33e7ff 0%, #00aaff 100%);
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 15px rgba(0, 225, 255, 0.3); }
+  50% { box-shadow: 0 0 35px rgba(0, 225, 255, 0.7); }
+  100% { box-shadow: 0 0 15px rgba(0, 225, 255, 0.3); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sections Common */
+section {
+  padding: 8rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Brief Section */
+.brief-content {
+  background: rgba(11, 20, 44, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 225, 255, 0.1);
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-main);
+}
+.brief-content p {
+  margin-bottom: 1.5rem;
+}
+.brief-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Reviews Section */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.review-card {
+  background: rgba(11, 20, 44, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  background: rgba(11, 20, 44, 0.8);
+  border-color: rgba(0, 225, 255, 0.3);
+}
+
+.stars {
+  color: var(--accent-cyan);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.review-text {
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.reviewer {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* Footer / Privacy Policy */
+footer {
+  text-align: center;
+  padding: 4rem 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: rgba(3, 6, 16, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.footer-links {
+  margin-bottom: 1.5rem;
+}
+
+.footer-links button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin: 0 1rem;
+  transition: color 0.3s;
+}
+
+.footer-links button:hover {
+  color: var(--accent-cyan);
+}
+
+.copyright {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.8rem;
+}
+
+/* Modal for Privacy Policy */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: var(--bg-dark);
+  border: 1px solid rgba(0,225,255,0.2);
+  border-radius: 15px;
+  padding: 3rem;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.close-modal {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-modal:hover {
+  color: var(--accent-cyan);
+}
+
+.modal-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--accent-cyan);
+}
+
+.modal-content p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Setup responsive */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 2.2rem;
+  }
+  .brief-content {
+    padding: 2.5rem;
+  }
+  .hero {
+    background-position: center center;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 5rem 0;  /* Reduce whitespace on mobile */
+  }
+  .hero {
+    height: auto;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding-bottom: 10%;
+    background-image: url('/cover-portrait.jpg');
+    background-size: 100% 100%;
+    background-position: top center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .hero::before, .hero::after {
+    display: none; /* Hide PC-specific effects on mobile */
+  }
+  .hero .container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    width: auto;
+    min-width: 200px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  .brief-content {
+    padding: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    border-radius: 12px;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .review-card {
+    padding: 1.5rem;
+  }
+  .modal-content {
+    padding: 2rem;
+    width: 95%;
+  }
+  .modal-content h3 {
+    font-size: 1.5rem;
+  }
+  footer {
+    padding: 3rem 0;
+  }
+  .footer-links button {
+    display: inline-block;
+    margin: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .hero {
+    padding-bottom: 3rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer-links button {
+    margin: 0;
+  }
+}
